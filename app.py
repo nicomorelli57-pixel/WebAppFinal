@@ -58,7 +58,7 @@ def create():
         db.session.commit()
         return redirect(url_for('index'))
         
-    return render_template('create.html')
+    return render_template('createpost.html')
 
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
 def edit(id):
