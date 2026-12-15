@@ -1,24 +1,28 @@
-def get_or_create_user(username):
-    clean_name = username.strip()
-    user = User.query.filter_by(username=clean_name).first()
-    if not user:
-        user = User(username=clean_name)
-        db.session.add(user)
-        db.session.commit()
-    return user
+{% extends 'base.html' %}
 
+{% block content %}
+<h1>Create A New Post!</h1>
 
-@app.route('/createpost', methods=['GET', 'POST'])
-def create():
-    if request.method == 'POST':
-        username = request.form['username']
-        title = request.form['title']
-        content = request.form['content']
+<form method="POST" action="{{ url_for('create') }}">
+    <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+    </div>
 
-        user = get_or_create_user(username)
-        new_post = Post(title=title, content=content, author=user)
-        db.session.add(new_post)
-        db.session.commit()
-        return redirect(url_for('index'))
+    <div>
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" required>
+    </div>
 
-    return render_template('create.html')
+    <div>
+        <label for="content">Content</label>
+        <textarea id="content" name="content" rows="6" required></textarea>
+    </div>
+    <div class="mb-3">
+    <label for="tags" class="form-label">Tags (comma-separated)</label>
+    <input type="text" id="tags" name="tags" class="form-control" placeholder="e.g. coding, design, notes">
+</div>
+
+    <button type="submit">Publish Post</button>
+</form>
+{% endblock %}

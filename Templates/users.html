@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Users</h1>
+
+<form method="POST" action="{{ url_for('users') }}">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <button type="submit">Add User</button>
+</form>
+
+<hr>
+
+{% for user in users %}
+    <div class="user-card">
+        <h2>{{ user.username }}</h2>
+        <p>
+            Posts: {{ user.posts|length }} |
+            Comments: {{ user.comments|length }}
+        </p>
+
+        {% if user.posts %}
+            <h3>Posts by {{ user.username }}</h3>
+            <ul>
+                {% for post in user.posts %}
+                    <li>{{ post.title }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if user.comments %}
+            <h3>Comments by {{ user.username }}</h3>
+            <ul>
+                {% for comment in user.comments %}
+                    <li>{{ comment.content }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}">
+            <button type="submit">Delete User</button>
+        </form>
+    </div>
+    <hr>
+{% else %}
+    <p>No users found yet.</p>
+{% endfor %}
+{% endblock %}

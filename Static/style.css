@@ -1,0 +1,115 @@
+.site-nav {
+    background-color: #e6e1d6;
+    border-bottom: 1px solid #d3ccbc;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.site-brand {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #18181b;
+    padding: 0;
+}
+
+.site-brand:hover {
+    color: #18181b;
+}
+
+.site-nav .nav-link {
+    font-size: 0.9rem;
+    color: #44403c;
+    padding: 0.25rem 0;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+    color: #18181b;
+}
+
+.site-nav .navbar-toggler-icon {
+    filter: brightness(0.2);
+}
+
+.form-control,
+.form-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    background-color: transparent !important;
+    border: none !important;
+    border-bottom: 1.5px solid #d4cfc3 !important;
+    border-radius: 0 !important;
+    padding: 0.5rem 0.1rem !important;
+    box-shadow: none !important;
+    color: #18181b;
+    transition: border-color 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    outline: none !important;
+    border-bottom-color: #18181b !important;
+    box-shadow: none !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: #a19c92;
+    font-size: 0.9rem;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+label,
+.form-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #57534e;
+    margin-bottom: 0.25rem;
+}
+
+button[type="submit"],
+.btn-dark {
+    background-color: #18181b;
+    border: 1px solid #18181b;
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+button[type="submit"]:hover,
+.btn-dark:hover {
+    background-color: #27272a;
+    border-color: #27272a;
+    border-radius: 999px;
+}   
+.tag-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    color: #44403c;
+    background-color: #f3efe6;
+    border: 1px solid #dfd8c8;
+    border-radius: 999px;
+    padding: 0.15rem 0.65rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tag-pill:hover,
+.tag-pill.active {
+    background-color: #18181b;
+    border-color: #18181b;
+    color: #ffffff;
+}

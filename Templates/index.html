@@ -1,48 +1,50 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Da Blogs</h1>
-    
-    {% if not posts %}
-        <p>Hello Try Making A Post By Clicking "New Post"</p>
-    {% endif %}
-
-    {% for post in posts %}
-        <div class="card">
-            <h2>{{ post.title }}</h2>
-            <div class="meta">
-                Posted by <strong>{{ post.author.username }}</strong> on {{ post.date_posted.strftime('%Y-%m-%d %H:%M') }}
-            </div>
-            <p>{{ post.content }}</p>
-
-            <div class="actions">
-                <a href="{{ url_for('edit', id=post.id) }}" class="btn">Edit Post</a>
-                
-                <form action="{{ url_for('delete', id=post.id) }}" method="POST" class="inline-form">
-                    <button type="submit" class="btn-danger">Delete Post</button>
-                </form>
-            </div>
-
-            <div class="comments-section">
-                <h4>Comments ({{ post.comments|length }})</h4>
-                
-                {% for comment in post.comments %}
-                    <div class="comment">
-                        <div>
-                            <strong>{{ comment.author.username }}:</strong> {{ comment.text }}
-                        </div>
-                        <form action="{{ url_for('delete_comment', id=comment.id) }}" method="POST" class="inline-form">
-                            <button type="submit" class="btn-danger">X</button>
-                        </form>
-                    </div>
-                {% endfor %}
-
-                <form action="{{ url_for('add_comment', post_id=post.id) }}" method="POST" style="margin-top: 15px;">
-                    <input type="text" name="username" placeholder="Your username" required>
-                    <input type="text" name="text" placeholder="Write a comment..." required>
-                    <button type="submit">New Comment</button>
-                </form>
-            </div>
-        </div>
+{% if all_tags %}
+<div class="mb-4 d-flex flex-wrap align-items-center gap-2">
+    <span class="meta mb-0">Filter:</span>
+    {% for t in all_tags %}
+        <a href="{{ url_for('posts_by_tag', tag_name=t.name) }}"
+        class="tag-pill {% if active_tag and active_tag.id == t.id %}active{% endif %}">
+            #{{ t.name }}
+        </a>
     {% endfor %}
+    {% if active_tag %}
+        <a href="{{ url_for('index') }}" class="meta mb-0 ms-2 text-decoration-underline">Show all</a>
+    {% endif %}
+</div>
+{% endif %}
+
+<h1>Blog Center</h1>
+
+{% if not posts %}
+    <p>Hello, Try Making A Post By Clicking "New Post" Above</p>
+{% endif %}
+
+{% for post in posts %}
+    <div class="card">
+        <h2>{{ post.title }}</h2>
+        <div class="meta">
+            Posted by <strong>{{ post.author.username }}</strong> on {{ post.date_posted.strftime('%Y-%m-%d %H:%M') }}
+        </div>
+        <p>{{ post.content }}</p>
+
+        {% if post.tags %}
+        <div class="mt-2 mb-3 d-flex flex-wrap gap-2">
+            {% for tag in post.tags %}
+                <a href="{{ url_for('posts_by_tag', tag_name=tag.name) }}" class="tag-pill">#{{ tag.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{{ url_for('edit', id=post.id) }}" class="btn">Edit Post</a>
+
+            <form action="{{ url_for('delete', id=post.id) }}" method="POST" class="inline-form">
+                <button type="submit" class="btn-danger">Delete Post</button>
+            </form>
+        </div>
+    </div>
+{% endfor %}
 {% endblock %}
